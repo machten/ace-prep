@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCP Associate Cloud Engineer (ACE) — 48-Hour Crash Course & Exam Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('gcp_ace_theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #2563eb;
+      --chart-2: #0d9488;
+      --chart-3: #d97706;
+      --chart-4: #7c3aed;
+    }
+    html.dark {
+      --background: #0b1120;
+      --content: #111827;
+      --card: #161f32;
+      --border: #263248;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #14b8a6;
+      --chart-3: #f59e0b;
+      --chart-4: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      margin: 0;
+      padding: 0;
+      line-height: 1.5;
+    }
+    .soft-primary {
+      background-color: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border-color: color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .soft-success {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border-color: color-mix(in srgb, var(--success) 38%, transparent);
+    }
+    .soft-warning {
+      background-color: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      border-color: color-mix(in srgb, var(--warning) 38%, transparent);
+    }
+    .soft-error {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border-color: color-mix(in srgb, var(--error) 38%, transparent);
+    }
+    .code-chip {
+      background-color: var(--content);
+      color: var(--code-foreground);
+      border: 1px solid var(--border);
+    }
+    .tab-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-idle {
+      background-color: var(--card);
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+    .tab-idle:hover {
+      color: var(--foreground);
+      border-color: var(--primary);
+    }
+    .blur-cmd {
+      filter: blur(5px);
+      user-select: none;
+      transition: filter 0.15s ease;
+    }
+    .blur-cmd.revealed {
+      filter: none;
+      user-select: text;
+    }
+    .option-card {
+      background-color: var(--content);
+      border: 1px solid var(--border);
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .option-card:hover:not(:disabled) {
+      border-color: var(--primary);
+    }
+    .option-selected {
+      background-color: color-mix(in srgb, var(--primary) 13%, transparent);
+      border-color: var(--primary) !important;
+    }
+    .option-correct {
+      background-color: color-mix(in srgb, var(--success) 14%, transparent);
+      border-color: var(--success) !important;
+    }
+    .option-wrong {
+      background-color: color-mix(in srgb, var(--error) 14%, transparent);
+      border-color: var(--error) !important;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-20 bg-[var(--background)] border-b border-[var(--border)]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--foreground)]">
+            GCP Associate Cloud Engineer (ACE) Crash Course
+          </h1>
+          <span class="text-xs font-medium px-2 py-0.5 rounded-full border soft-warning">
+            48-Hour Sprint
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+          4 Official Domains &middot; Decision Cheat Sheets &middot; CLI Drill &middot; 30-Question Exam Simulator
+        </p>
+      </div>
+
+      <!-- Compact Live Readiness Pill -->
+      <div class="flex items-center gap-2 sm:gap-3 text-xs shrink-0">
+        <div class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Quiz Score:</span>
+          <span id="header-score" class="font-mono font-semibold tabular-nums text-[var(--foreground)]">0 / 30</span>
+        </div>
+        <div class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hidden sm:flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Sprint Plan:</span>
+          <span id="header-sprint" class="font-mono font-semibold tabular-nums text-[var(--foreground)]">0%</span>
+        </div>
+        <button id="theme-toggle" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer font-medium" title="Toggle light/dark mode">
+          Theme
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-5xl mx-auto px-4 pb-2.5 overflow-x-auto whitespace-nowrap flex gap-2">
+      <button data-tab="plan" class="nav-tab tab-active text-xs font-medium px-3 py-1.5 rounded-lg border cursor-pointer shrink-0">
+        1. 48-Hr Sprint Plan
+      </button>
+      <button data-tab="course" class="nav-tab tab-idle text-xs font-medium px-3 py-1.5 rounded-lg border cursor-pointer shrink-0">
+        2. Crash Course (4 Domains)
+      </button>
+      <button data-tab="decisions" class="nav-tab tab-idle text-xs font-medium px-3 py-1.5 rounded-lg border cursor-pointer shrink-0">
+        3. Exam Decision Matrices
+      </button>
+      <button data-tab="cli" class="nav-tab tab-idle text-xs font-medium px-3 py-1.5 rounded-lg border cursor-pointer shrink-0">
+        4. CLI Flashcards
+      </button>
+      <button data-tab="quiz" class="nav-tab tab-idle text-xs font-medium px-3 py-1.5 rounded-lg border cursor-pointer shrink-0">
+        5. Practice Exam (30 Qs)
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- ==================== TAB 1: 48-HOUR SPRINT PLAN ==================== -->
+    <section id="tab-plan" class="tab-panel space-y-5">
+      <!-- Exam Snapshot Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Format & Length</div>
+          <div class="text-base font-semibold mt-1">50–60 Qs &middot; 2 Hrs</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Multiple choice &amp; multi-select</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Biggest Domains (60%)</div>
+          <div class="text-base font-semibold mt-1">Plan + Operate</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Sec 2 (30%) &amp; Sec 3 (30%)</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Core Philosophy</div>
+          <div class="text-base font-semibold mt-1">Google Best Practices</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Managed, least-privilege, no keys</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">Target Quiz Readiness</div>
+          <div class="text-base font-semibold mt-1">80%+ Consistent</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">No penalty for guessing on exam</div>
+        </div>
+      </div>
+
+      <!-- Domain Weight Bar -->
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-sm font-semibold">Official ACE Exam Blueprint Weighting</h2>
+          <button onclick="switchTab('quiz')" class="text-xs px-3 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
+            Jump to Practice Quiz &rarr;
+          </button>
+        </div>
+        <div class="w-full h-3 rounded-full overflow-hidden flex bg-[var(--content)]">
+          <div style="width:20%; background:var(--chart-1)" title="Section 1: 20%"></div>
+          <div style="width:30%; background:var(--chart-2)" title="Section 2: 30%"></div>
+          <div style="width:30%; background:var(--chart-3)" title="Section 3: 30%"></div>
+          <div style="width:20%; background:var(--chart-4)" title="Section 4: 20%"></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:var(--chart-1)"></span><span><strong>S1 (20%)</strong> Setup &amp; Billing</span></div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:var(--chart-2)"></span><span><strong>S2 (30%)</strong> Plan &amp; Implement</span></div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:var(--chart-3)"></span><span><strong>S3 (30%)</strong> Operate &amp; Monitor</span></div>
+          <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:var(--chart-4)"></span><span><strong>S4 (20%)</strong> Access &amp; Security</span></div>
+        </div>
+      </div>
+
+      <!-- Interactive 48-Hour Checklist -->
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Your Wednesday &rarr; Friday Study Schedule</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Check off blocks as you finish them. Focus 70% of your time on patterns, IAM, and practice questions.</p>
+          </div>
+          <span id="sprint-progress-label" class="text-xs font-mono px-2.5 py-1 rounded-md border soft-primary">0 / 8 done</span>
+        </div>
+        <div id="sprint-checklist" class="space-y-2"></div>
+      </div>
+
+      <!-- Golden Exam Rules / Traps -->
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <h2 class="text-sm font-semibold">8 Golden Rules for Passing ACE (Even When Unsure)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)]">1. Never pick Basic IAM roles</div>
+            <p class="text-[var(--muted-foreground)] mt-1">If an option grants <code class="px-1 rounded code-chip">roles/owner</code>, <code class="px-1 rounded code-chip">roles/editor</code>, or <code class="px-1 rounded code-chip">roles/viewer</code> in production, eliminate it immediately. Pick the narrowest <strong>Predefined role</strong> first (or Custom role only if no predefined fits).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)]">2. Never download Service Account JSON keys</div>
+            <p class="text-[var(--muted-foreground)] mt-1">JSON keys are a huge red flag. Prefer <strong>attached Service Accounts</strong> (GCE/Cloud Run), <strong>Workload Identity Federation</strong> (GKE/GitHub/AWS), or <strong>Service Account Impersonation</strong> (short-lived tokens).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)]">3. Managed &amp; Serverless beat DIY</div>
+            <p class="text-[var(--muted-foreground)] mt-1">When questions say "minimize operational overhead," pick <strong>Cloud Run</strong> over GKE, <strong>GKE Autopilot</strong> over Standard, <strong>Cloud SQL</strong> over MySQL on GCE, and <strong>Cloud Storage Autoclass</strong> over manual scripts.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)]">4. Assign IAM to Google Groups, not users</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Google best practice is always granting roles to <strong>Google Groups</strong> (e.g., <code class="px-1 rounded code-chip">network-admins@</code>) at the appropriate Folder/Project level so onboarding/offboarding is effortless.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)]">5. Budget Alerts do NOT stop spend</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Budgets only send emails or Pub/Sub notifications. To actually halt spend, wire Pub/Sub &rarr; Cloud Run function &rarr; unlink Billing Account (warning: stops all services!).</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)]">6. Private VM SSH = IAP; Private VM Outbound = Cloud NAT</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Never add a public IP just to SSH or run <code class="px-1 rounded code-chip">apt update</code>. Use <strong>IAP TCP forwarding</strong> (<code class="px-1 rounded code-chip">35.235.240.0/20</code>) for SSH, <strong>Cloud NAT</strong> for internet egress, and <strong>Private Google Access</strong> for Google APIs.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)]">7. Ops Agent for Memory &amp; Disk Space</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Cloud Monitoring sees CPU, disk I/O, and network out of the box—but <strong>NOT OS memory or disk utilization</strong>. Any question asking for RAM/disk space alerts = install the <strong>Ops Agent</strong>.</p>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold text-[var(--foreground)]">8. Modern GCP Names</div>
+            <p class="text-[var(--muted-foreground)] mt-1">Use <strong>Artifact Registry</strong> (not deprecated Container Registry), <strong>Spot VMs</strong> (replaces Preemptible), <strong>Cloud Run functions</strong> (2nd gen Cloud Functions), and <strong>gcloud storage</strong> (faster replacement for <code class="px-1 rounded code-chip">gsutil</code>).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CRASH COURSE MODULES ==================== -->
+    <section id="tab-course" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-semibold">High-Yield Domain Summaries</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Click any domain to expand key concepts, gotchas, and exam triggers.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="toggleAllModules(true)" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">Expand All</button>
+          <button onclick="toggleAllModules(false)" class="text-xs px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] cursor-pointer">Collapse All</button>
+        </div>
+      </div>
+      <div id="course-modules" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: DECISION MATRICES ==================== -->
+    <section id="tab-decisions" class="tab-panel hidden space-y-5">
+      <!-- Interactive Service Picker -->
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold">Quick Exam Keyword &rarr; GCP Service Lookup</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Filter by category to memorize the exact triggers Google puts in scenario stems.</p>
+          </div>
+          <div id="matrix-filters" class="flex flex-wrap gap-1.5">
+            <button data-cat="all" class="matrix-btn tab-active text-xs px-2.5 py-1 rounded-lg border cursor-pointer">All</button>
+            <button data-cat="compute" class="matrix-btn tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">Compute</button>
+            <button data-cat="data" class="matrix-btn tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">Storage &amp; DBs</button>
+            <button data-cat="network" class="matrix-btn tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">Networking &amp; LBs</button>
+            <button data-cat="security" class="matrix-btn tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">IAM &amp; Ops</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Exam Scenario / Keywords</th>
+                <th class="py-2 pr-3 font-medium">Correct GCP Service</th>
+                <th class="py-2 font-medium">Key Differentiator / Watch-out</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-[var(--border)]"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cloud Storage Class Comparison -->
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <h2 class="text-sm font-semibold">Cloud Storage Classes Cheat Sheet (Guaranteed 1–2 Exam Qs)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-3 font-medium">Storage Class</th>
+                <th class="py-2 pr-3 font-medium">Access Frequency</th>
+                <th class="py-2 pr-3 font-medium">Min Storage Duration</th>
+                <th class="py-2 font-medium">Exam Trigger</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Standard</td>
+                <td class="py-2 pr-3">Frequent / hot data</td>
+                <td class="py-2 pr-3 font-mono">None (0 days)</td>
+                <td class="py-2 text-[var(--muted-foreground)]">Active web assets, streaming, short-lived data</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Nearline</td>
+                <td class="py-2 pr-3">&le; 1x per month</td>
+                <td class="py-2 pr-3 font-mono">30 days</td>
+                <td class="py-2 text-[var(--muted-foreground)]">Monthly backups, infrequent analytics</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Coldline</td>
+                <td class="py-2 pr-3">&le; 1x per quarter (90d)</td>
+                <td class="py-2 pr-3 font-mono">90 days</td>
+                <td class="py-2 text-[var(--muted-foreground)]">Disaster recovery, quarterly compliance audits</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Archive</td>
+                <td class="py-2 pr-3">&lt; 1x per year</td>
+                <td class="py-2 pr-3 font-mono">365 days</td>
+                <td class="py-2 text-[var(--muted-foreground)]">7-year legal retention (still millisecond latency, higher retrieval cost!)</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-3 font-semibold">Autoclass</td>
+                <td class="py-2 pr-3">Unknown / changing</td>
+                <td class="py-2 pr-3 font-mono">Auto-managed</td>
+                <td class="py-2 text-[var(--muted-foreground)]">Automatically transitions objects up/down classes based on access</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CLI FLASHCARDS ==================== -->
+    <section id="tab-cli" class="tab-panel hidden space-y-4">
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-sm font-semibold">Essential CLI Commands (gcloud, kubectl, bq, gcloud storage)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Turn on Flashcard Mode to blur commands and test your recall before revealing.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="cli-search" type="text" placeholder="Filter commands (e.g. gke, iam, sql)..." class="text-xs px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+          <button id="cli-blur-toggle" class="text-xs px-3 py-1.5 rounded-lg border tab-idle cursor-pointer font-medium">
+            Flashcard Mode: OFF
+          </button>
+        </div>
+      </div>
+
+      <div id="cli-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 5: PRACTICE EXAM (30 Qs) ==================== -->
+    <section id="tab-quiz" class="tab-panel hidden space-y-4">
+
+      <!-- Quiz Controls Bar -->
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-medium text-[var(--muted-foreground)]">Mode:</span>
+            <button id="mode-study" class="text-xs px-2.5 py-1 rounded-lg border tab-active cursor-pointer font-medium">
+              Study Mode (Instant Feedback)
+            </button>
+            <button id="mode-exam" class="text-xs px-2.5 py-1 rounded-lg border tab-idle cursor-pointer font-medium">
+              Timed Exam Mode (45m)
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="exam-timer" class="hidden text-xs font-mono font-semibold px-2.5 py-1 rounded-lg border soft-warning tabular-nums">45:00</span>
+            <button id="btn-show-summary" class="text-xs px-2.5 py-1 rounded-lg border tab-idle cursor-pointer">
+              Score Breakdown
+            </button>
+            <button id="btn-reset-quiz" class="text-xs px-2.5 py-1 rounded-lg border soft-error cursor-pointer">
+              Reset Quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Domain Filter Row -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[var(--border)]">
+          <button data-domain="all" class="domain-filter tab-active text-xs px-2.5 py-1 rounded-lg border cursor-pointer">All (30)</button>
+          <button data-domain="1" class="domain-filter tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">S1: Setup (6)</button>
+          <button data-domain="2" class="domain-filter tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">S2: Plan &amp; Build (9)</button>
+          <button data-domain="3" class="domain-filter tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">S3: Operate (9)</button>
+          <button data-domain="4" class="domain-filter tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">S4: Security (6)</button>
+          <button data-domain="missed" class="domain-filter tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">Missed Only</button>
+          <button data-domain="flagged" class="domain-filter tab-idle text-xs px-2.5 py-1 rounded-lg border cursor-pointer">Flagged</button>
+        </div>
+      </div>
+
+      <!-- Score Breakdown Panel (toggled) -->
+      <div id="quiz-summary-panel" class="hidden p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-semibold">Performance by Exam Domain</h3>
+          <span id="overall-pct" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-md border soft-primary">0% Ready</span>
+        </div>
+        <div id="domain-bars" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
+      <!-- Active Question Card -->
+      <div id="quiz-card" class="p-4 sm:p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--border)]">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="q-counter" class="text-xs font-mono font-semibold px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--border)]">Q 1 / 30</span>
+            <span id="q-domain-badge" class="text-xs px-2 py-0.5 rounded-full border soft-primary">Section 1</span>
+            <span id="q-multi-badge" class="hidden text-xs px-2 py-0.5 rounded-full border soft-warning font-medium">Select TWO</span>
+          </div>
+          <button id="q-flag-btn" class="text-xs px-2.5 py-1 rounded-lg border tab-idle cursor-pointer">
+            &#9873; Flag for Review
+          </button>
+        </div>
+
+        <p id="q-stem" class="text-sm sm:text-base font-medium leading-relaxed text-[var(--foreground)]"></p>
+
+        <div id="q-options" class="space-y-2"></div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <div class="flex items-center gap-2">
+            <button id="q-prev" class="text-xs px-3 py-1.5 rounded-lg border tab-idle cursor-pointer">&larr; Previous</button>
+            <button id="q-next" class="text-xs px-3 py-1.5 rounded-lg border tab-idle cursor-pointer">Next &rarr;</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="q-check" class="text-xs px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-medium cursor-pointer">
+              Check Answer
+            </button>
+            <button id="q-submit-exam" class="hidden text-xs px-4 py-1.5 rounded-lg border soft-success font-medium cursor-pointer">
+              Submit Timed Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- Explanation Box -->
+        <div id="q-explanation" class="hidden p-3.5 rounded-lg border space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Question Navigator Grid -->
+      <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Question Navigator</span>
+          <span id="nav-legend">Click any number to jump</span>
+        </div>
+        <div id="q-nav-grid" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ==================== DATA ====================
+
+    const SPRINT_TASKS = [
+      { id: 't1', day: 'Wed Afternoon (90 min)', title: 'Read Section 1 & Section 4 Crash Course (IAM, Hierarchy, Billing, Service Accounts)', tab: 'course' },
+      { id: 't2', day: 'Wed Evening (90 min)', title: 'Memorize the Exam Decision Matrices (Compute, DBs, Storage Classes, Load Balancers)', tab: 'decisions' },
+      { id: 't3', day: 'Wed Night (45 min)', title: 'Take 15 questions in Study Mode (S1 + S4) and read every wrong-answer explanation', tab: 'quiz' },
+      { id: 't4', day: 'Thu Morning (90 min)', title: 'Read Section 2 Crash Course (VPCs, Subnets, GKE, Cloud Run, Spot VMs, Terraform)', tab: 'course' },
+      { id: 't5', day: 'Thu Afternoon (90 min)', title: 'Read Section 3 Crash Course (IAP SSH, Cloud NAT, Ops Agent, Log Sinks, Cloud SQL HA)', tab: 'course' },
+      { id: 't6', day: 'Thu Evening (45 min)', title: 'Drill CLI Flashcards in Blur Mode (gcloud, gcloud storage, kubectl, bq)', tab: 'cli' },
+      { id: 't7', day: 'Thu Night (60 min)', title: 'Take the full 30-Question Practice Exam in Timed Exam Mode (aim for 80%+)', tab: 'quiz' },
+      { id: 't8', day: 'Fri Morning (30 min)', title: 'Review Missed/Flagged Questions + 8 Golden Rules — then stop studying & rest!', tab: 'quiz' }
+    ];
+
+    const MODULES = [
+      {
+        id: 'm1',
+        section: 'Section 1 (~20%)',
+        title: 'Setting Up a Cloud Solution Environment',
+        color: 'var(--chart-1)',
+        summary: 'Resource hierarchy, Organization Policies, Cloud Identity, Billing accounts/budgets/exports, Quotas, APIs, and gcloud configurations.',
+        bullets: [
+          { h: 'Resource Hierarchy', t: 'Organization → Folders (optional, nestable up to 10 deep) → Projects (mandatory container for all resources & billing) → Resources. IAM policies are inherited top-down and are additive (strictly allow). You cannot revoke an inherited parent allow at a child project.' },
+          { h: 'Organization Policies vs IAM', t: 'IAM answers "WHO can do WHAT on which resource." Organization Policies answer "WHAT configurations are allowed on resources" (e.g., disable VM external IPs, restrict allowed GCP regions, disable service account key creation).' },
+          { h: 'Cloud Identity & Groups', t: 'Use Cloud Identity (or Google Workspace) to manage users. Sync on-prem AD via Google Cloud Directory Sync (GCDS), or federate external IdPs with Workforce Identity Federation. Always bind IAM roles to Google Groups, never individual emails.' },
+          { h: 'Billing Configuration', t: 'Each Project links to at most ONE Billing Account; one Billing Account can pay for many Projects. Budgets send alerts (email or Pub/Sub) at thresholds (e.g. 50%/90%/100%)—they do NOT cap spend! Export Billing Data to BigQuery (Standard or Detailed usage cost) for granular analysis by project/label.' },
+          { h: 'APIs, Quotas & Tooling', t: 'Enable APIs per project (gcloud services enable). Quotas protect against runaway spend/bugs (request increases in IAM & Admin → Quotas). Use Cloud Asset Inventory to search/export resource metadata across an Org, and Gemini Cloud Assist to analyze configs.' }
+        ],
+        tip: 'Exam Trap: A Project ID is globally unique and immutable once created. A Project Name is human-readable and mutable. A Project Number is auto-generated by Google.'
+      },
+      {
+        id: 'm2',
+        section: 'Section 2 (~30%)',
+        title: 'Planning and Implementing a Cloud Solution',
+        color: 'var(--chart-2)',
+        summary: 'Selecting and deploying Compute, Storage/Databases, VPC Networking, Load Balancers, Hybrid Connectivity, and IaC (Terraform/Helm).',
+        bullets: [
+          { h: 'Compute Choices', t: 'Compute Engine (full OS control, lift-and-shift, custom kernels, Spot VMs up to 91% off for fault-tolerant batch); GKE (Kubernetes—Autopilot for Google-managed nodes & per-pod billing, Standard for full node control); Cloud Run (stateless containers, HTTP/events, scales to zero, minimal ops); Cloud Run functions (lightweight single-purpose event-driven code).' },
+          { h: 'Managed Instance Groups (MIGs)', t: 'Created from an immutable Instance Template. Supports autoscaling, autohealing (health checks), regional multi-zone HA, and zero-downtime rolling updates. To change VM config, create a NEW template and start a rolling update.' },
+          { h: 'Data & Storage Selection', t: 'Cloud Storage (unstructured objects, 11 9s durability); Cloud SQL (managed MySQL/Postgres/SQL Server, regional); AlloyDB (high-performance PostgreSQL-compatible); Cloud Spanner (global horizontal SQL + strong ACID); Firestore (serverless document NoSQL, mobile/web offline sync); Bigtable (petabyte wide-column NoSQL, <10ms IoT/time-series); BigQuery (serverless petabyte OLAP data warehouse); Memorystore (managed Redis/Valkey/Memcached); Filestore & NetApp Volumes (managed NFS/SMB file shares).' },
+          { h: 'VPCs, Subnets & Routing', t: 'VPC networks are GLOBAL; Subnets are REGIONAL. Subnets can be expanded live (expand-ip-range) without downtime, never shrunk. Auto-mode VPCs create a subnet in every region (bad for prod/peering due to fixed 10.128.0.0/9 overlap); always use Custom-mode VPCs in production. Shared VPC lets Service Projects deploy VMs into a central Host Project network.' },
+          { h: 'Load Balancers & Hybrid', t: 'External Application LB (L7 HTTP/S, global or regional, URL routing, Cloud Armor, SSL termination); Network LB (L4 TCP/UDP, pass-through or proxy, preserves client IP). Hybrid: HA VPN (99.99% SLA, IPsec over internet, up to 3 Gbps/tunnel), Dedicated Interconnect (10/100 Gbps direct fiber), Partner Interconnect (50 Mbps–50 Gbps via provider).' },
+          { h: 'IaC & Modern Tooling', t: 'Terraform (declarative IaC with plan/apply/state), Helm (Kubernetes package charts), Config Connector (manage GCP resources as Kubernetes CRDs), Artifact Registry (stores Docker images, Helm charts, npm/Maven/Python packages).' }
+        ],
+        tip: 'Exam Trap: VPC Network Peering is NOT transitive! If VPC-A peers with VPC-B, and VPC-B peers with VPC-C, VPC-A CANNOT talk to VPC-C without peering directly or using Network Connectivity Center.'
+      },
+      {
+        id: 'm3',
+        section: 'Section 3 (~30%)',
+        title: 'Ensuring the Successful Operation of a Cloud Solution',
+        color: 'var(--chart-3)',
+        summary: 'Managing GCE/GKE/Cloud Run day-2 ops, storage lifecycles, DB backups/failover, Cloud NAT/DNS, Monitoring, Ops Agent, and Log Sinks.',
+        bullets: [
+          { h: 'Compute Day-2 Ops', t: 'Connect to private VMs (no public IP) via IAP TCP forwarding (gcloud compute ssh --tunnel-through-iap). Resize Persistent Disks live (gcloud compute disks resize), then grow the OS filesystem (resize2fs / xfs_growfs). Use Snapshots for incremental disk backups (stored globally/regionally in Cloud Storage) and Custom Images to stamp out new VMs.' },
+          { h: 'GKE & Cloud Run Ops', t: 'GKE: kubectl get/describe/logs for debugging; Horizontal Pod Autoscaler (HPA) scales pods; Cluster Autoscaler scales nodes; Node Pools isolate machine types (e.g., GPU pool). Cloud Run: every deploy creates an immutable Revision; split traffic by percentage for canary/blue-green rollouts (--no-traffic + update-traffic).' },
+          { h: 'Networking Ops', t: 'Cloud NAT gives private VMs (no external IP) outbound internet access for patches/APIs while blocking unsolicited inbound connections. Private Google Access lets private VMs reach Google APIs/Cloud Storage internally without leaving Google’s network. Cloud DNS manages public/private DNS zones.' },
+          { h: 'Database & Storage Ops', t: 'Cloud Storage: Object Lifecycle Management auto-transitions classes (e.g., Standard → Nearline after 30d → Delete after 365d). Retention Policies + Bucket Lock enforce WORM compliance (cannot be shortened/removed once locked!). Cloud SQL: High Availability = regional standby with synchronous replication; Read Replicas = async for read scaling/cross-region DR; PITR requires automated backups + binary/WAL logging.' },
+          { h: 'Cloud Monitoring & Ops Agent', t: 'Built-in GCE metrics only measure hypervisor stats (CPU, disk I/O, network). Install the Ops Agent to collect OS-level Memory, Disk Space utilization, and application logs. Set up Uptime Checks for endpoint availability and Alerting Policies (Slack/PagerDuty/Email/Pub/Sub). Use a Scoping Project to monitor multiple projects in one dashboard.' },
+          { h: 'Cloud Logging & Audit Logs', t: 'Log Router Sinks export logs to Cloud Storage (cheap archive), BigQuery (SQL analysis), or Pub/Sub (SIEM streaming). Log Analytics runs SQL directly on Log Buckets. Audit Logs: Admin Activity (always on, free, 400d), System Event (always on, free, 400d), Data Access (OFF by default except BigQuery—turn on to track object/DB reads, generates high volume & cost).' }
+        ],
+        tip: 'Exam Trap: Standard Cloud Monitoring dashboards CANNOT show VM memory usage or free disk space until you install the Ops Agent on the VM!'
+      },
+      {
+        id: 'm4',
+        section: 'Section 4 (~20%)',
+        title: 'Configuring Access and Security',
+        color: 'var(--chart-4)',
+        summary: 'IAM roles & least privilege, Service Accounts, Impersonation, Workload Identity Federation, Secret Manager, CMEK, and Firewall security.',
+        bullets: [
+          { h: 'IAM Roles & Least Privilege', t: '3 role types: Basic/Primitive (Owner/Editor/Viewer — avoid in prod!), Predefined (Google-maintained granular roles like roles/storage.objectViewer — ALWAYS first choice), Custom (user-defined when no predefined role fits; you must maintain them). IAM Conditions add context like time-of-day or resource name prefix.' },
+          { h: 'Service Accounts (SAs)', t: 'Special Google accounts representing workloads/apps (not humans). Create dedicated user-managed SAs per workload instead of using the overly broad Compute Engine default SA (which historically has Editor!). Grant roles to the SA, and grant users roles/iam.serviceAccountUser to attach an SA to a VM.' },
+          { h: 'No JSON Keys! Modern Auth', t: 'NEVER download SA JSON key files if avoidable. Inside GCE/Cloud Run: attach the SA directly. Inside GKE: use Workload Identity Federation for GKE (maps Kubernetes SA → Google SA). From GitHub Actions/AWS/Azure: use Workload Identity Federation (OIDC/SAML → short-lived tokens). For humans needing temp SA privileges: Service Account Impersonation (roles/iam.serviceAccountTokenCreator + --impersonate-service-account).' },
+          { h: 'Data Protection & Secrets', t: 'All GCP data is encrypted at rest by default (Google-managed keys). Use CMEK (Cloud KMS) when compliance requires customer-controlled key rotation/revocation; CSEK when keys never touch Google. Store API keys, DB passwords, and certs in Secret Manager (versioned, audited, IAM-controlled)—never in plaintext env vars or Git.' },
+          { h: 'Firewall Rules & Network Security', t: 'VPC firewalls are stateful, defined at VPC level, and evaluated by priority (lowest number wins, 0–65535). Implied rules (65535): allow all egress, deny all ingress. Target VMs via Service Accounts (IAM-protected) rather than Network Tags (any VM admin can change tags). Use Identity-Aware Proxy (IAP) for zero-trust access to internal web apps and SSH/RDP.' }
+        ],
+        tip: 'Exam Trap: To let a developer deploy a VM that runs as Service Account X, they need roles/iam.serviceAccountUser on Service Account X. To let them generate short-lived tokens AS Service Account X (impersonation), they need roles/iam.serviceAccountTokenCreator.'
+      }
+    ];
+
+    const MATRIX_ROWS = [
+      { cat: 'compute', trigger: 'Stateless container, HTTP/event-driven, scale to zero, minimal ops', service: 'Cloud Run', note: 'Beats GKE whenever Kubernetes control isn’t explicitly required.' },
+      { cat: 'compute', trigger: 'Lightweight single-function event handler (GCS upload, Pub/Sub)', service: 'Cloud Run functions', note: '2nd gen runs on Cloud Run under the hood; fast event glue.' },
+      { cat: 'compute', trigger: 'Microservices on Kubernetes, minimize node management', service: 'GKE Autopilot', note: 'Google manages nodes; pay per Pod. Pick Standard only for custom node OS/daemonsets.' },
+      { cat: 'compute', trigger: 'Fault-tolerant batch jobs, rendering, CI runners, lowest cost', service: 'Spot VMs (Compute Engine)', note: 'Up to 60–91% cheaper; can be preempted anytime (no 24h max limit unlike legacy Preemptible).' },
+      { cat: 'compute', trigger: 'Lift-and-shift legacy app, custom OS/kernel, stateful VM', service: 'Compute Engine (MIG)', note: 'Use Managed Instance Group + Instance Template for HA & autoscaling.' },
+      { cat: 'data', trigger: 'Relational SQL (MySQL/Postgres/SQL Server), regional, <64 TB', service: 'Cloud SQL', note: 'Add Regional HA for failover; Read Replicas for read scaling.' },
+      { cat: 'data', trigger: 'PostgreSQL-compatible + extreme throughput/enterprise analytics', service: 'AlloyDB for PostgreSQL', note: '4x faster transactional / 100x analytical vs standard Postgres.' },
+      { cat: 'data', trigger: 'Global relational SQL, horizontal scaling, strong ACID consistency', service: 'Cloud Spanner', note: 'Expensive—only pick when global scale + relational ACID are both required.' },
+      { cat: 'data', trigger: 'Serverless petabyte analytics, SQL data warehouse, BI dashboards', service: 'BigQuery', note: 'OLAP only (not transactional OLTP). Pay per TB scanned or slots.' },
+      { cat: 'data', trigger: 'Petabyte wide-column NoSQL, <10ms latency, IoT / time-series', service: 'Cloud Bigtable', note: 'HBase API compatible. Great for high-write sensor/financial streams.' },
+      { cat: 'data', trigger: 'Document NoSQL, mobile/web apps, real-time sync & offline mode', service: 'Firestore', note: 'Serverless, scales automatically; Native mode for mobile/web.' },
+      { cat: 'data', trigger: 'Sub-millisecond in-memory caching / session store', service: 'Memorystore (Redis/Valkey)', note: 'Managed in-memory cache; sits in front of Cloud SQL/Spanner.' },
+      { cat: 'data', trigger: 'Shared POSIX NFS/SMB filesystem mounted by multiple VMs/GKE', service: 'Filestore / NetApp Volumes', note: 'Persistent Disks are block storage (usually 1 VM RW); Filestore is multi-writer NFS.' },
+      { cat: 'data', trigger: 'Unstructured files/blobs, static website, data lake, backups', service: 'Cloud Storage', note: 'Use Autoclass for unknown access patterns; Uniform bucket-level access for IAM.' },
+      { cat: 'network', trigger: 'Global HTTP/HTTPS traffic, URL path routing, SSL offload, Cloud Armor', service: 'Global External Application LB', note: 'Layer 7 proxy; single Anycast IP worldwide.' },
+      { cat: 'network', trigger: 'Non-HTTP TCP/UDP traffic, preserve client source IP, high throughput', service: 'External Passthrough Network LB', note: 'Layer 4 regional; doesn’t terminate TLS.' },
+      { cat: 'network', trigger: 'Private VMs (no public IP) need outbound internet updates', service: 'Cloud NAT', note: 'Outbound only; blocks unsolicited inbound internet traffic.' },
+      { cat: 'network', trigger: 'Private VMs need Google APIs / Cloud Storage without public IP', service: 'Private Google Access', note: 'Enabled per subnet; traffic stays on Google’s internal backbone.' },
+      { cat: 'network', trigger: 'SSH/RDP into private VMs securely without bastion or public IP', service: 'Identity-Aware Proxy (IAP)', note: 'Allow TCP 22/3389 from 35.235.240.0/20 + grant IAP-secured Tunnel User.' },
+      { cat: 'network', trigger: 'Encrypted on-prem connection over public internet, 99.99% SLA', service: 'HA VPN', note: 'Requires 2 Cloud Router BGP tunnels; quick & cheap to set up.' },
+      { cat: 'network', trigger: '10 Gbps+ private low-latency on-prem link bypassing internet', service: 'Dedicated Interconnect', note: 'Pick Partner Interconnect if <10 Gbps or not in a Google colocation facility.' },
+      { cat: 'security', trigger: 'Store DB passwords, API keys, TLS certs with versioning & audit', service: 'Secret Manager', note: 'Do NOT use Cloud KMS to store secrets (KMS manages encryption keys).' },
+      { cat: 'security', trigger: 'Customer controls encryption key rotation & revocation', service: 'Cloud KMS (CMEK)', note: 'Default encryption is Google-managed; CMEK gives you key control.' },
+      { cat: 'security', trigger: 'GKE pods authenticating to Cloud Storage/BigQuery without keys', service: 'Workload Identity Federation for GKE', note: 'Binds K8s ServiceAccount to Google ServiceAccount cleanly.' },
+      { cat: 'security', trigger: 'Monitor VM memory usage & free disk space in Cloud Monitoring', service: 'Ops Agent', note: 'Required for OS-level RAM/disk metrics and structured app logs.' },
+      { cat: 'security', trigger: 'Long-term cheap audit log retention or SIEM log streaming', service: 'Cloud Logging Router Sink', note: 'Route to Cloud Storage (cheap archive), BigQuery (SQL), or Pub/Sub (SIEM).' }
+    ];
+
+    const CLI_CARDS = [
+      { tool: 'gcloud', desc: 'Switch active project or create named dev/prod configs', cmd: 'gcloud config set project PROJECT_ID\ngcloud config configurations create prod\ngcloud config configurations activate prod' },
+      { tool: 'gcloud', desc: 'Enable an API service on the current project', cmd: 'gcloud services enable compute.googleapis.com' },
+      { tool: 'gcloud', desc: 'SSH into a private VM (no external IP) via IAP', cmd: 'gcloud compute ssh VM_NAME --zone=us-central1-a --tunnel-through-iap' },
+      { tool: 'gcloud', desc: 'Expand a VPC subnet CIDR range live (no downtime)', cmd: 'gcloud compute networks subnets expand-ip-range SUBNET --region=us-central1 --prefix-length=20' },
+      { tool: 'gcloud', desc: 'Resize a Compute Engine Persistent Disk online', cmd: 'gcloud compute disks resize DISK_NAME --size=200GB --zone=us-central1-a' },
+      { tool: 'gcloud', desc: 'Create a Managed Instance Group rolling update with a new template', cmd: 'gcloud compute instance-groups managed rolling-action start-update MIG_NAME --version=template=NEW_TEMPLATE --zone=us-central1-a' },
+      { tool: 'gcloud', desc: 'Fetch GKE cluster credentials into ~/.kube/config', cmd: 'gcloud container clusters get-credentials CLUSTER_NAME --region=us-central1' },
+      { tool: 'gcloud', desc: 'Deploy a Cloud Run revision with 0% traffic, then send 10% canary', cmd: 'gcloud run deploy SVC --image=IMG --no-traffic\ngcloud run services update-traffic SVC --to-revisions=REV=10' },
+      { tool: 'gcloud', desc: 'Grant a predefined IAM role to a Google Group on a project', cmd: 'gcloud projects add-iam-policy-binding PROJECT_ID \\\n  --member="group:devs@example.com" \\\n  --role="roles/viewer"' },
+      { tool: 'gcloud', desc: 'Run a gcloud command by impersonating a Service Account (no key!)', cmd: 'gcloud storage ls --impersonate-service-account=SA@PROJ.iam.gserviceaccount.com' },
+      { tool: 'storage', desc: 'Copy files / sync directory to Cloud Storage (modern CLI)', cmd: 'gcloud storage cp local.csv gs://MY_BUCKET/data/\ngcloud storage rsync ./dir gs://MY_BUCKET/dir --recursive' },
+      { tool: 'storage', desc: 'Enable Uniform bucket-level access & apply a lifecycle JSON', cmd: 'gcloud storage buckets update gs://MY_BUCKET --uniform-bucket-level-access\ngcloud storage buckets update gs://MY_BUCKET --lifecycle-file=lifecycle.json' },
+      { tool: 'kubectl', desc: 'Troubleshoot a CrashLoopBackOff or Pending Kubernetes Pod', cmd: 'kubectl describe pod POD_NAME\nkubectl logs POD_NAME --previous' },
+      { tool: 'kubectl', desc: 'Scale a Deployment or autoscale with HPA (CPU target 70%)', cmd: 'kubectl scale deployment APP --replicas=5\nkubectl autoscale deployment APP --cpu-percent=70 --min=2 --max=10' },
+      { tool: 'kubectl', desc: 'Roll out a new image and roll back if broken', cmd: 'kubectl set image deployment/APP container=REPO/IMG:v2\nkubectl rollout undo deployment/APP' },
+      { tool: 'bq', desc: 'Run a BigQuery dry-run to estimate query bytes scanned (cost check)', cmd: 'bq query --dry_run --use_legacy_sql=false "SELECT * FROM ds.tbl"' },
+      { tool: 'bq', desc: 'Load a CSV from Cloud Storage into a BigQuery table', cmd: 'bq load --autodetect --source_format=CSV ds.tbl gs://MY_BUCKET/file.csv' },
+      { tool: 'gcloud', desc: 'Create a Cloud Logging Sink to export audit logs to BigQuery', cmd: 'gcloud logging sinks create audit-to-bq \\\n  bigquery.googleapis.com/projects/PROJ/datasets/audit \\\n  --log-filter="logName:cloudaudit.googleapis.com"' }
+    ];
+
+    const QUESTIONS = [
+      // ===== SECTION 1 (6 Qs) =====
+      {
+        id: 1, domain: 1, multi: false,
+        stem: 'Your company has an Organization with a "Production" folder containing 12 projects. A developer was accidentally granted the Storage Object Admin role at the Production folder level. You want to remove that developer’s ability to delete objects in just ONE sensitive project inside the Production folder while keeping it in the other 11. Following Google-recommended practices, what should you do?',
+        options: [
+          'Remove the developer’s role on the single sensitive project using gcloud projects remove-iam-policy-binding.',
+          'Remove the role from the Production folder and grant it only to a Google Group (or specific projects) for the other 11 projects, or move the sensitive project to a separate folder.',
+          'Apply an IAM Deny policy at the Production folder level targeting the developer.',
+          'Grant the Storage Object Viewer role on the sensitive project to override the inherited Admin role.'
+        ],
+        answer: [1],
+        explain: 'IAM Allow policies are strictly additive and inherited downward—you CANNOT override or remove an inherited parent role at a child project level (eliminating A and D). Moving the sensitive project to its own folder (or moving the binding down to the 11 projects/sub-folder) cleanly enforces least privilege without hacky deny overrides.'
+      },
+      {
+        id: 2, domain: 1, multi: false,
+        stem: 'Your finance team wants to ensure a sandbox GCP project NEVER exceeds $500 per month. You configure a Cloud Billing Budget set to $500 with threshold alerts at 50%, 90%, and 100%. Mid-month, the project spends $650. Why did spending continue past $500, and how could you enforce a hard stop?',
+        options: [
+          'Billing alerts only trigger once every 24 hours; enable Real-Time Billing Caps in the console.',
+          'Cloud Billing Budgets only send notifications and do NOT automatically stop usage; to cap spend programmatically, route budget alerts to Pub/Sub and trigger a Cloud Run function to unlink the billing account (acknowledging all resources will stop).',
+          'You forgot to enable the Billing Enforcement API on the project.',
+          'Billing Budgets only apply to Compute Engine, not BigQuery or Cloud Storage.'
+        ],
+        answer: [1],
+        explain: 'This is a classic ACE exam question! Cloud Billing Budgets NEVER stop resource usage or spending on their own—they only email admins and/or publish to Pub/Sub. Programmatic capping requires Pub/Sub → Cloud Run function calling the Cloud Billing API to disable billing on the project.'
+      },
+      {
+        id: 3, domain: 1, multi: false,
+        stem: 'Your organization runs 40 GCP projects across 5 departments. Leadership wants a custom dashboard showing daily spend broken down by department, environment (dev/prod), and individual GKE namespaces/resources. What is the Google-recommended way to set this up?',
+        options: [
+          'Export Cloud Billing Standard and Detailed usage cost data to a BigQuery dataset, enforce resource labels, and visualize with Looker Studio.',
+          'Write a cron job to download CSV invoices from the Cloud Billing console every night into Cloud Storage.',
+          'Enable Cloud Monitoring on all 40 projects and build a Billing Metrics dashboard.',
+          'Grant the Billing Account Administrator role to leadership so they can inspect each project individually.'
+        ],
+        answer: [0],
+        explain: 'Exporting Cloud Billing data (especially Detailed usage cost, which includes resource-level granularity and labels) to BigQuery and connecting Looker Studio is the official Google-recommended pattern for granular cross-project cost reporting.'
+      },
+      {
+        id: 4, domain: 1, multi: false,
+        stem: 'Security policy requires that NO developer can ever assign external (public) IP addresses to new Compute Engine VMs in the "Internal-Apps" folder, even if a developer has the Compute Instance Admin role on a project. What should you configure?',
+        options: [
+          'Create a VPC Firewall rule denying all ingress traffic from 0.0.0.0/0.',
+          'Remove the Compute Network Admin role from all developers.',
+          'Apply the constraints/compute.vmExternalIpAccess Organization Policy at the "Internal-Apps" folder level set to Deny All.',
+          'Create a Custom IAM role excluding compute.addresses.create.'
+        ],
+        answer: [2],
+        explain: 'Organization Policies enforce configuration guardrails across folders/projects regardless of a user’s IAM roles. The built-in constraint constraints/compute.vmExternalIpAccess prevents external IPs from being assigned to VMs (with optional exceptions if ever needed).'
+      },
+      {
+        id: 5, domain: 1, multi: false,
+        stem: 'You manage infrastructure across three separate GCP projects: dev-app, staging-app, and prod-app, using different accounts and default regions for each. You frequently run gcloud commands and want to avoid accidentally running a destructive command in prod-app. What should you do?',
+        options: [
+          'Install three separate copies of the Google Cloud SDK on your laptop.',
+          'Create named gcloud configurations (gcloud config configurations create) for dev, staging, and prod, and switch with gcloud config configurations activate.',
+          'Always pass --project and --account manually on every command without saving defaults.',
+          'Use Cloud Shell exclusively because it automatically detects which project you mean.'
+        ],
+        answer: [1],
+        explain: 'Named gcloud configurations store separate account, project, region, and zone settings so you can cleanly isolate environments and switch intentionally with gcloud config configurations activate (or CLOUDSDK_ACTIVE_CONFIG_NAME).'
+      },
+      {
+        id: 6, domain: 1, multi: false,
+        stem: 'A new team of 25 data analysts is joining your company. They all need identical BigQuery Data Viewer and BigQuery Job User access across 6 analytics projects, and new analysts will join frequently. Following Google best practices, how should you manage their IAM access?',
+        options: [
+          'Grant BigQuery Data Viewer and Job User to each analyst’s email address across all 6 projects using a bash script.',
+          'Grant the Project Editor role to a Google Group containing the analysts.',
+          'Create a Google Group in Cloud Identity, add the analysts to it, and grant BigQuery Data Viewer and Job User to that Group at the Analytics Folder level.',
+          'Create a shared Service Account and distribute its JSON key to the 25 analysts.'
+        ],
+        answer: [2],
+        explain: 'Always assign predefined least-privilege roles to Google Groups (not individual users) at the highest shared Folder level. Never use Basic roles (Editor) or shared Service Account JSON keys for humans.'
+      },
+
+      // ===== SECTION 2 (9 Qs) =====
+      {
+        id: 7, domain: 2, multi: false,
+        stem: 'Your team built a stateless containerized HTTP API in Go. Traffic is highly unpredictable: zero requests overnight, then sudden spikes of 2,000 requests/second during marketing campaigns. You want minimal operational overhead and zero cost when idle. Which compute service should you choose?',
+        options: [
+          'Compute Engine Managed Instance Group with autoscaling',
+          'Google Kubernetes Engine (GKE) Standard cluster',
+          'Cloud Run',
+          'App Engine Flexible Environment'
+        ],
+        answer: [2],
+        explain: 'Cloud Run is built specifically for stateless containers with rapid autoscaling, scale-to-zero (zero idle cost), and minimal operational management. App Engine Flexible cannot scale to zero; GKE and GCE require more ops and don’t scale to zero cleanly out of the box.'
+      },
+      {
+        id: 8, domain: 2, multi: false,
+        stem: 'You need to run a nightly video transcoding batch job on Compute Engine. Each video segment takes 5 minutes to process, and the job orchestrator automatically retries any interrupted segment. Your top priority is minimizing compute cost. What should you configure?',
+        options: [
+          'A Managed Instance Group using Spot VMs',
+          'Committed Use Discounts (3-year CUD) on always-on N2 VMs',
+          'Sole-Tenant Nodes with standard persistent disks',
+          'GKE Standard with regional persistent volumes'
+        ],
+        answer: [0],
+        explain: 'Spot VMs (the modern successor to Preemptible VMs) offer 60–91% discounts and are ideal for fault-tolerant, stateless batch workloads that handle interruptions gracefully. CUDs are for steady-state 24/7 workloads, not short nightly batch jobs.'
+      },
+      {
+        id: 9, domain: 2, multi: false,
+        stem: 'You are designing the database for a global e-commerce inventory system. Users in North America, Europe, and Asia must execute relational SQL transactions with strong global consistency, and the database must scale horizontally past 100 TB without manual sharding. Which database should you select?',
+        options: [
+          'Cloud SQL for PostgreSQL with cross-region read replicas',
+          'Cloud Spanner',
+          'BigQuery',
+          'Cloud Bigtable'
+        ],
+        answer: [1],
+        explain: 'Global scale + relational SQL + strong ACID consistency + horizontal write scaling = Cloud Spanner! Cloud SQL is regional for writes (read replicas are async and read-only); BigQuery is OLAP analytics; Bigtable is wide-column NoSQL without multi-row SQL ACID.'
+      },
+      {
+        id: 10, domain: 2, multi: false,
+        stem: 'An IoT platform ingests 500,000 telemetry readings per second from connected vehicles worldwide. You need a NoSQL database capable of single-digit millisecond (<10ms) read/write latency at petabyte scale for time-series lookups by device ID and timestamp. Which service fits best?',
+        options: [
+          'Firestore',
+          'Cloud Bigtable',
+          'Cloud SQL',
+          'Memorystore for Memcached'
+        ],
+        answer: [1],
+        explain: 'High-throughput ingestion + <10ms latency + petabyte-scale time-series/IoT wide-column NoSQL is the textbook Cloud Bigtable use case. Firestore is for document/mobile apps; Memorystore is an ephemeral cache, not a petabyte durable store.'
+      },
+      {
+        id: 11, domain: 2, multi: false,
+        stem: 'Your compliance team stores financial audit logs in Cloud Storage. Logs are read frequently for the first 30 days, occasionally during quarterly reviews (days 31–180), and then kept for 7 years with almost zero reads. Access patterns for another analytics bucket are completely unpredictable. What should you configure?',
+        options: [
+          'Use Archive class immediately for both buckets to minimize storage price.',
+          'Configure Object Lifecycle Management rules on the audit bucket (Standard → Nearline/Coldline → Archive), and enable Autoclass on the unpredictable analytics bucket.',
+          'Write a Cloud Run function to copy objects between buckets every 30 days.',
+          'Store all files in Standard class because retrieval fees make colder classes always more expensive.'
+        ],
+        answer: [1],
+        explain: 'Lifecycle Management handles predictable age-based transitions (e.g., Standard → Coldline → Archive), while Autoclass automatically transitions objects up and down classes when access patterns are unknown/unpredictable. Putting frequently read data in Archive immediately incurs massive early-deletion (365-day minimum) and retrieval fees.'
+      },
+      {
+        id: 12, domain: 2, multi: false,
+        stem: 'A production subnet (10.10.0.0/24) in us-central1 is running out of IP addresses for your GKE cluster and VMs. You need to increase the available IP space immediately with ZERO downtime to running workloads. What should you do?',
+        options: [
+          'Delete the subnet and recreate it with a /20 CIDR range.',
+          'Run gcloud compute networks subnets expand-ip-range to change the mask from /24 to /22 (or /20), ensuring no overlap with other subnets.',
+          'Enable Auto-mode on the VPC so GCP automatically assigns a larger subnet.',
+          'Create a new VPC and migrate all VMs via snapshots.'
+        ],
+        answer: [1],
+        explain: 'In GCP, you can expand a subnet’s primary IP range live with ZERO downtime using expand-ip-range (as long as the expanded CIDR doesn’t overlap another subnet or route). Remember: you can expand subnets, but you can NEVER shrink them.'
+      },
+      {
+        id: 13, domain: 2, multi: false,
+        stem: 'You are deploying a global consumer web application with backends in us-central1 and europe-west1. You need a single global IPv4 address, HTTPS SSL termination, URL path-based routing (/api to GKE, /static to Cloud Storage), and DDoS protection via Cloud Armor. Which Load Balancer should you deploy?',
+        options: [
+          'External Passthrough Network Load Balancer',
+          'Global External Application Load Balancer (HTTP(S))',
+          'Internal Application Load Balancer',
+          'External Proxy Network Load Balancer'
+        ],
+        answer: [1],
+        explain: 'Layer 7 features (HTTPS termination, URL path routing, Cloud Storage backend buckets, Cloud Armor) + single global Anycast IP across multiple regions = Global External Application Load Balancer.'
+      },
+      {
+        id: 14, domain: 2, multi: false,
+        stem: 'Your company must connect an on-premises data center to Google Cloud with a guaranteed 20 Gbps private connection that does NOT traverse the public internet, for consistent low latency. Your data center already has fiber presence in a Google Cloud colocation facility. Which option should you choose?',
+        options: [
+          'HA VPN with Cloud Router',
+          'Dedicated Interconnect',
+          'VPC Network Peering',
+          'Cloud NAT'
+        ],
+        answer: [1],
+        explain: 'Dedicated Interconnect provides 10 Gbps or 100 Gbps direct private physical links at Google colocation facilities without traversing the public internet. (If you needed <10 Gbps or lacked presence at a Google colo, you’d pick Partner Interconnect; HA VPN traverses the public internet).'
+      },
+      {
+        id: 15, domain: 2, multi: false,
+        stem: 'Your team wants to deploy a production Kubernetes workload on Google Cloud. You want Google to automatically manage node provisioning, OS patching, security hardening, and scaling, while only paying for the CPU/memory requested by your running Pods. Which GKE mode should you select?',
+        options: [
+          'GKE Standard with manual node pools',
+          'GKE Autopilot',
+          'Compute Engine with Container-Optimized OS',
+          'Cloud Run Jobs'
+        ],
+        answer: [1],
+        explain: 'GKE Autopilot is Google’s fully managed Kubernetes mode: Google manages the nodes, upgrades, security posture, and node scaling automatically, and you pay per Pod resource request rather than per underlying VM node.'
+      },
+
+      // ===== SECTION 3 (9 Qs) =====
+      {
+        id: 16, domain: 3, multi: false,
+        stem: 'An operations engineer needs to SSH into a Linux Compute Engine VM that has NO external IP address. Your security policy forbids creating a public bastion host or assigning an external IP to the VM. What two things must be configured to allow secure SSH?',
+        options: [
+          'Create a Cloud NAT gateway and allow SSH from 0.0.0.0/0.',
+          'Grant the engineer roles/iap.tunnelResourceAccessor (IAP-secured Tunnel User), create a firewall rule allowing TCP:22 from 35.235.240.0/20, and connect using gcloud compute ssh --tunnel-through-iap.',
+          'Enable Private Google Access on the subnet and connect over Cloud VPN.',
+          'Add the engineer’s public SSH key to Project Metadata and run ssh directly.'
+        ],
+        answer: [1],
+        explain: 'Identity-Aware Proxy (IAP) TCP forwarding lets you SSH/RDP into private VMs without public IPs or bastions. You need: (1) IAM role roles/iap.tunnelResourceAccessor, (2) ingress firewall rule allowing TCP:22 from Google’s IAP CIDR 35.235.240.0/20, and (3) --tunnel-through-iap.'
+      },
+      {
+        id: 17, domain: 3, multi: false,
+        stem: 'Your Compute Engine VMs sit in a private subnet with NO external IP addresses. They need to download OS security patches from external Linux package repositories on the internet, while remaining completely unreachable from unsolicited inbound internet traffic. What should you configure?',
+        options: [
+          'Enable Private Google Access on the subnet.',
+          'Configure Cloud NAT with a Cloud Router in that region.',
+          'Assign ephemeral external IP addresses and add a deny-all ingress firewall rule.',
+          'Deploy a Global External Application Load Balancer.'
+        ],
+        answer: [1],
+        explain: 'Cloud NAT allows private instances (no external IP) to initiate outbound connections to the internet (like OS repo updates) while blocking unsolicited inbound internet traffic. Private Google Access only reaches Google APIs/services, not third-party internet repos.'
+      },
+      {
+        id: 18, domain: 3, multi: false,
+        stem: 'A Linux Compute Engine VM’s attached Persistent Disk (/dev/sdb) is 95% full. You increase the disk size from 100 GB to 300 GB using gcloud compute disks resize, but running df -h inside the VM still shows 100 GB. What step did you miss?',
+        options: [
+          'You must stop and restart the VM before GCP applies a disk resize.',
+          'You must detach and reattach the persistent disk.',
+          'You must resize the OS partition and filesystem inside the VM (e.g., growpart and resize2fs / xfs_growfs).',
+          'You must take a snapshot and create a new VM from the snapshot.'
+        ],
+        answer: [2],
+        explain: 'gcloud compute disks resize expands the underlying block device online with zero downtime, but GCP does not automatically resize non-boot (or sometimes custom) OS filesystems—you must extend the partition/filesystem inside the OS using resize2fs (ext4) or xfs_growfs (XFS).'
+      },
+      {
+        id: 19, domain: 3, multi: false,
+        stem: 'After pushing a new container image to a GKE Deployment, one of your Pods is stuck in CrashLoopBackOff. Which pair of kubectl commands gives you the fastest insight into why the container is crashing and what error it printed before exiting?',
+        options: [
+          'kubectl get nodes AND kubectl top pods',
+          'kubectl describe pod POD_NAME AND kubectl logs POD_NAME --previous',
+          'kubectl scale deployment --replicas=0 AND kubectl apply -f deploy.yaml',
+          'kubectl get services AND kubectl cluster-info'
+        ],
+        answer: [1],
+        explain: 'kubectl describe pod shows Kubernetes events, exit codes (like OOMKilled / exit 137), and failed probes; kubectl logs POD_NAME --previous fetches stdout/stderr from the crashed container instance right before it restarted.'
+      },
+      {
+        id: 20, domain: 3, multi: false,
+        stem: 'You want to deploy a new version (v2) of a Cloud Run service to production, test it safely by routing only 5% of live traffic to v2 while 95% stays on v1, and instantly revert if error rates spike. What is the cleanest workflow?',
+        options: [
+          'Deploy v2 to a separate Cloud Run service and update Cloud DNS weights.',
+          'Deploy v2 with --no-traffic, then run gcloud run services update-traffic SERVICE --to-revisions=v2=5,v1=95.',
+          'Deploy v2 normally (100% traffic) and monitor Cloud Logging closely.',
+          'Create a Managed Instance Group in front of Cloud Run to split traffic.'
+        ],
+        answer: [1],
+        explain: 'Cloud Run natively supports immutable Revisions and instant percentage-based traffic splitting! Deploying with --no-traffic lets you verify the revision URL first, then update-traffic shifts 5% canary traffic cleanly.'
+      },
+      {
+        id: 21, domain: 3, multi: false,
+        stem: 'Financial regulators require that trade records uploaded to a Cloud Storage bucket cannot be deleted or modified by ANYONE—not even a Project Owner—for exactly 5 years. Which feature satisfies this WORM (Write-Once-Read-Many) requirement?',
+        options: [
+          'Object Versioning with a 5-year Lifecycle Delete rule',
+          'A Bucket Retention Policy of 5 years with a Bucket Lock applied',
+          'Uniform bucket-level access with Storage Object Viewer role',
+          'Customer-Managed Encryption Keys (CMEK) in Cloud KMS'
+        ],
+        answer: [1],
+        explain: 'A Retention Policy prevents deletion/modification until the retention period expires, and applying a Bucket Lock makes that retention policy permanent and irreversible—even Project Owners cannot shorten or delete it!'
+      },
+      {
+        id: 22, domain: 3, multi: false,
+        stem: 'Your production Cloud SQL for PostgreSQL database needs automatic failover in under 60 seconds if a zone experiences an outage, PLUS the ability to restore the database to any exact minute within the past 7 days if an engineer accidentally drops a table. What must you enable?',
+        options: [
+          'A cross-region Read Replica only',
+          'High Availability (regional configuration) AND Automated Backups with Point-in-Time Recovery (PITR)',
+          'On-demand manual backups every hour',
+          'Cloud SQL Auth Proxy with SSL enforced'
+        ],
+        answer: [1],
+        explain: 'Regional High Availability provides a synchronous standby instance in another zone for automatic failover. Point-in-Time Recovery (PITR) uses automated backups + write-ahead/binary logs to recover to an exact timestamp after accidental data loss.'
+      },
+      {
+        id: 23, domain: 3, multi: false,
+        stem: 'You need to create a Cloud Monitoring Alerting Policy that pages the on-call team whenever a Compute Engine VM’s RAM utilization exceeds 85% or its root disk free space drops below 15%. However, those metrics do not appear in Metrics Explorer. Why?',
+        options: [
+          'Cloud Monitoring does not support memory or disk space alerts on Linux.',
+          'Default GCE metrics are collected at the hypervisor level; you must install the Cloud Monitoring Ops Agent inside the VM to expose OS memory and disk space metrics.',
+          'You must enable the Compute Memory API in the project.',
+          'Memory metrics are only visible inside Cloud Logging, not Cloud Monitoring.'
+        ],
+        answer: [1],
+        explain: 'Memorize this one! Without the Ops Agent, Cloud Monitoring only sees hypervisor metrics (CPU, disk read/write ops, network bytes). OS-level memory utilization and free disk space ALWAYS require installing the Ops Agent.'
+      },
+      {
+        id: 24, domain: 3, multi: true,
+        stem: 'Your security team wants to see WHO read specific sensitive objects in a Cloud Storage bucket over the past week, and archive all Cloud Audit Logs for 3 years at the lowest possible cost. Which two actions should you take? (Select TWO)',
+        options: [
+          'Enable Data Access audit logs (DATA_READ) for Cloud Storage in IAM & Admin → Audit Logs.',
+          'Enable Admin Activity audit logs for Cloud Storage.',
+          'Create a Cloud Logging Router Sink filtering cloudaudit.googleapis.com logs and export them to a Cloud Storage bucket (with Archive/Coldline lifecycle).',
+          'Export all logs to Pub/Sub and retain them in a Pub/Sub topic for 3 years.',
+          'Install the Ops Agent on the Cloud Storage bucket.'
+        ],
+        answer: [0, 2],
+        explain: 'Admin Activity audit logs are always on and free, but they only record config/metadata changes—NOT object reads. Reading objects requires explicitly enabling Data Access (DATA_READ) audit logs! For lowest-cost 3-year log archival, route logs via a Cloud Logging Sink to Cloud Storage (Pub/Sub retains messages for at most 31 days).'
+      },
+
+      // ===== SECTION 4 (6 Qs) =====
+      {
+        id: 25, domain: 4, multi: false,
+        stem: 'A developer needs to view Cloud Run logs and deploy new Cloud Run revisions in a staging project, but must NOT be able to modify VPC networks, IAM policies, or databases. Which IAM approach follows Google’s principle of least privilege?',
+        options: [
+          'Grant the Basic Editor role (roles/editor) on the staging project.',
+          'Grant predefined roles: Cloud Run Developer (roles/run.developer), Logs Viewer (roles/logging.viewer), and Service Account User on the Cloud Run runtime SA.',
+          'Grant Cloud Run Admin and Project Owner on the staging project.',
+          'Create a Custom IAM role with every permission in the project except iam.*.'
+        ],
+        answer: [1],
+        explain: 'Predefined roles are Google’s primary recommendation for least privilege. Basic Editor gives massive access across VPCs and databases; Project Owner grants IAM control; building a custom role when predefined roles already match adds unnecessary maintenance.'
+      },
+      {
+        id: 26, domain: 4, multi: false,
+        stem: 'Your application runs as Pods inside a GKE cluster and needs read/write access to a Cloud Storage bucket. Your security team strictly prohibits storing long-lived Service Account JSON keys in Kubernetes Secrets. What is the Google-recommended solution?',
+        options: [
+          'Grant allUsers read/write access to the Cloud Storage bucket.',
+          'Enable Workload Identity Federation for GKE, bind the Kubernetes ServiceAccount to a dedicated Google Service Account with Storage Object User, and annotate the K8s ServiceAccount.',
+          'Assign the Project Owner role to the GKE node’s default Compute Engine Service Account.',
+          'Store the JSON key inside a ConfigMap instead of a Secret.'
+        ],
+        answer: [1],
+        explain: 'Workload Identity Federation for GKE is the gold standard for authenticating GKE Pods to Google Cloud APIs without exporting JSON keys. It lets each workload have its own least-privilege Google SA rather than sharing broad node-level permissions.'
+      },
+      {
+        id: 27, domain: 4, multi: false,
+        stem: 'A senior engineer occasionally needs to run a Terraform script from their laptop with elevated permissions held by a dedicated deploy-sa Service Account. Security forbids downloading a JSON key file for deploy-sa. How should you grant temporary access?',
+        options: [
+          'Grant the engineer roles/iam.serviceAccountTokenCreator on deploy-sa so they can use Service Account Impersonation (short-lived tokens).',
+          'Grant the engineer Project Owner permanently so they don’t need the Service Account.',
+          'Download the JSON key, email it encrypted, and delete it after 24 hours.',
+          'Grant the engineer roles/iam.serviceAccountKeyAdmin so they can mint their own keys.'
+        ],
+        answer: [0],
+        explain: 'Service Account Impersonation (via roles/iam.serviceAccountTokenCreator) generates short-lived OAuth2 tokens (default 1 hour) without creating or storing any persistent JSON key files, and every impersonated action is cleanly recorded in Cloud Audit Logs!'
+      },
+      {
+        id: 28, domain: 4, multi: true,
+        stem: 'You are hardening a Cloud Storage bucket holding regulated healthcare files. You must enforce consistent IAM-only access control (no legacy per-object ACL overrides) AND allow your security team to rotate or immediately revoke the encryption keys protecting the bucket. Which TWO features should you enable? (Select TWO)',
+        options: [
+          'Uniform bucket-level access',
+          'Fine-grained object ACLs',
+          'Customer-Managed Encryption Keys (CMEK) via Cloud KMS',
+          'Signed URLs with 7-day expiration',
+          'Public Access Prevention disabled'
+        ],
+        answer: [0, 2],
+        explain: 'Uniform bucket-level access disables legacy per-object ACLs so IAM is the single source of truth. CMEK (Cloud KMS) lets your security team manage key rotation schedules and revoke/destroy key versions to immediately block access to encrypted data.'
+      },
+      {
+        id: 29, domain: 4, multi: false,
+        stem: 'Your Cloud Run service needs a third-party Stripe API key and a Cloud SQL password at runtime. You want secrets to be encrypted, versioned, auditable when accessed, and rotatable without rebuilding your container image. Where should you store them?',
+        options: [
+          'Hardcoded in the Dockerfile ENV variables',
+          'In Secret Manager, mounting/referencing them in Cloud Run using the service’s dedicated IAM Service Account (roles/secretmanager.secretAccessor)',
+          'In Cloud KMS as a symmetric key',
+          'In a private GitHub repository fetched on container startup'
+        ],
+        answer: [1],
+        explain: 'Secret Manager is purpose-built for storing, versioning, auditing, and IAM-gating application secrets (and integrates natively with Cloud Run!). Cloud KMS manages cryptographic keys for encrypting/decrypting data, not application secrets.'
+      },
+      {
+        id: 30, domain: 4, multi: true,
+        stem: 'You need to allow ONLY your backend API VMs to communicate with your internal database VMs on TCP port 5432 within the same VPC. You want to prevent a developer with Compute Instance Admin on another VM from trivially spoofing the firewall rule to gain database access. Which TWO statements accurately reflect GCP VPC Firewall best practices? (Select TWO)',
+        options: [
+          'Target the firewall rule using Service Accounts instead of Network Tags, because attaching a Service Account requires IAM permission (iam.serviceAccountUser), whereas any Instance Admin can add Network Tags.',
+          'Create both an ingress rule on the database VMs AND a matching egress rule for the return response traffic, because GCP firewalls are stateless.',
+          'You only need the ingress rule (assuming default implied allow-egress is intact), because GCP VPC firewalls are stateful and automatically permit return traffic.',
+          'Set the firewall rule priority to 65535 so it takes precedence over all other rules.',
+          'Assign public IPs to both tiers so firewall rules can filter by IP address.'
+        ],
+        answer: [0, 2],
+        explain: 'Two huge ACE networking facts: (1) Targeting firewall rules by Service Account is far more secure than Network Tags because tags have no IAM guardrails against Instance Admins. (2) GCP VPC firewall rules are STATEFUL—return packets for an allowed connection are automatically permitted! (And lower priority numbers win: 0 is highest, 65535 is lowest).'
+      }
+    ];
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = 'gcp_ace_crash_course_v1';
+    let state = {
+      activeTab: 'plan',
+      sprintDone: {},
+      quizMode: 'study', // 'study' | 'exam'
+      domainFilter: 'all',
+      currentIdx: 0,
+      answers: {},       // { qId: [selectedIndices] }
+      checked: {},       // { qId: true }
+      flagged: {},       // { qId: true }
+      examSubmitted: false,
+      examSecondsLeft: 45 * 60,
+      cliBlur: false
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      if (saved && typeof saved === 'object') {
+        state = { ...state, ...saved };
+      }
+    } catch (e) {}
+
+    let timerInterval = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          sprintDone: state.sprintDone,
+          answers: state.answers,
+          checked: state.checked,
+          flagged: state.flagged,
+          quizMode: state.quizMode,
+          examSubmitted: state.examSubmitted
+        }));
+      } catch (e) {}
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        if (b.dataset.tab === tabName) {
+          b.classList.remove('tab-idle');
+          b.classList.add('tab-active');
+        } else {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-idle');
+        }
+      });
+      if (tabName === 'quiz') renderQuiz();
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== SPRINT PLAN ====================
+    function renderSprint() {
+      const container = document.getElementById('sprint-checklist');
+      container.innerHTML = '';
+      let doneCount = 0;
+      SPRINT_TASKS.forEach(task => {
+        const isDone = !!state.sprintDone[task.id];
+        if (isDone) doneCount++;
+        const row = document.createElement('div');
+        row.className = 'flex items-start justify-between gap-3 p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]';
+        row.innerHTML = `
+          <label class="flex items-start gap-2.5 cursor-pointer min-w-0 flex-1">
+            <input type="checkbox" ${isDone ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)] cursor-pointer shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-semibold ${isDone ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--foreground)]'}">${task.day}</div>
+              <div class="text-xs ${isDone ? 'line-through text-[var(--muted-foreground)]' : 'text-[var(--muted-foreground)]'} mt-0.5">${task.title}</div>
+            </div>
+          </label>
+          <button class="text-xs px-2 py-1 rounded border tab-idle cursor-pointer shrink-0">Open</button>
+        `;
+        row.querySelector('input').addEventListener('change', (e) => {
+          state.sprintDone[task.id] = e.target.checked;
+          saveState();
+          renderSprint();
+        });
+        row.querySelector('button').addEventListener('click', () => switchTab(task.tab));
+        container.appendChild(row);
+      });
+      const pct = Math.round((doneCount / SPRINT_TASKS.length) * 100);
+      document.getElementById('sprint-progress-label').textContent = `${doneCount} / ${SPRINT_TASKS.length} done`;
+      document.getElementById('header-sprint').textContent = `${pct}%`;
+    }
+
+    // ==================== CRASH COURSE MODULES ====================
+    function renderModules() {
+      const wrap = document.getElementById('course-modules');
+      wrap.innerHTML = '';
+      MODULES.forEach((m, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden';
+        card.innerHTML = `
+          <button class="mod-toggle w-full text-left p-4 flex items-center justify-between gap-3 cursor-pointer">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${m.color}"></span>
+                <span class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">${m.section}</span>
+                <h3 class="text-sm font-semibold text-[var(--foreground)]">${m.title}</h3>
+              </div>
+              <p class="text-xs text-[var(--muted-foreground)] mt-1">${m.summary}</p>
+            </div>
+            <span class="mod-chevron text-xs font-mono text-[var(--muted-foreground)] shrink-0">${idx === 0 ? '▼' : '▶'}</span>
+          </button>
+          <div class="mod-body ${idx === 0 ? '' : 'hidden'} px-4 pb-4 pt-2 border-t border-[var(--border)] space-y-3">
+            <div class="space-y-2.5">
+              ${m.bullets.map(b => `
+                <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs">
+                  <div class="font-semibold text-[var(--foreground)]">${b.h}</div>
+                  <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">${b.t}</p>
+                </div>
+              `).join('')}
+            </div>
+            <div class="p-3 rounded-lg border soft-warning text-xs">
+              <strong>${m.tip.split(':')[0]}:</strong>${m.tip.substring(m.tip.indexOf(':') + 1)}
+            </div>
+          </div>
+        `;
+        const btn = card.querySelector('.mod-toggle');
+        const body = card.querySelector('.mod-body');
+        const chev = card.querySelector('.mod-chevron');
+        btn.addEventListener('click', () => {
+          const isHidden = body.classList.toggle('hidden');
+          chev.textContent = isHidden ? '▶' : '▼';
+        });
+        wrap.appendChild(card);
+      });
+    }
+
+    function toggleAllModules(expand) {
+      document.querySelectorAll('#course-modules .mod-body').forEach(b => b.classList.toggle('hidden', !expand));
+      document.querySelectorAll('#course-modules .mod-chevron').forEach(c => c.textContent = expand ? '▼' : '▶');
+    }
+
+    // ==================== DECISION MATRIX ====================
+    function renderMatrix(cat = 'all') {
+      const tbody = document.getElementById('matrix-tbody');
+      const rows = cat === 'all' ? MATRIX_ROWS : MATRIX_ROWS.filter(r => r.cat === cat);
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td class="py-2.5 pr-3 text-[var(--foreground)]">${r.trigger}</td>
+          <td class="py-2.5 pr-3 font-semibold text-[var(--primary)] whitespace-nowrap">${r.service}</td>
+          <td class="py-2.5 text-[var(--muted-foreground)]">${r.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.matrix-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.matrix-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-idle');
+        });
+        btn.classList.remove('tab-idle');
+        btn.classList.add('tab-active');
+        renderMatrix(btn.dataset.cat);
+      });
+    });
+
+    // ==================== CLI FLASHCARDS ====================
+    function renderCLI() {
+      const query = (document.getElementById('cli-search').value || '').toLowerCase().trim();
+      const grid = document.getElementById('cli-grid');
+      const items = CLI_CARDS.filter(c =>
+        !query || c.desc.toLowerCase().includes(query) || c.cmd.toLowerCase().includes(query) || c.tool.toLowerCase().includes(query)
+      );
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-xs text-[var(--muted-foreground)] p-4 text-center">No commands match "${query}".</div>`;
+        return;
+      }
+      grid.innerHTML = '';
+      items.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2 flex flex-col justify-between';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="text-xs font-medium text-[var(--foreground)]">${c.desc}</div>
+            <span class="text-xs font-mono px-2 py-0.5 rounded border soft-primary shrink-0">${c.tool}</span>
+          </div>
+          <pre class="cli-code text-xs font-mono p-2.5 rounded-lg code-chip overflow-x-auto whitespace-pre-wrap break-all ${state.cliBlur ? 'blur-cmd cursor-pointer' : ''}">${c.cmd}</pre>
+          ${state.cliBlur ? '<div class="text-xs text-[var(--muted-foreground)]">Click command block to reveal / hide</div>' : ''}
+        `;
+        const pre = card.querySelector('.cli-code');
+        pre.addEventListener('click', () => {
+          if (state.cliBlur) pre.classList.toggle('revealed');
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById('cli-search').addEventListener('input', renderCLI);
+    document.getElementById('cli-blur-toggle').addEventListener('click', (e) => {
+      state.cliBlur = !state.cliBlur;
+      e.target.textContent = state.cliBlur ? 'Flashcard Mode: ON (Click to Reveal)' : 'Flashcard Mode: OFF';
+      e.target.classList.toggle('tab-active', state.cliBlur);
+      e.target.classList.toggle('tab-idle', !state.cliBlur);
+      renderCLI();
+    });
+
+    // ==================== QUIZ ENGINE ====================
+    function isQuestionCorrect(q) {
+      const sel = (state.answers[q.id] || []).slice().sort((a,b) => a-b);
+      const ans = q.answer.slice().sort((a,b) => a-b);
+      return sel.length === ans.length && sel.every((v, i) => v === ans[i]);
+    }
+
+    function getFilteredQuestions() {
+      if (state.domainFilter === 'all') return QUESTIONS;
+      if (state.domainFilter === 'missed') {
+        return QUESTIONS.filter(q => (state.checked[q.id] || state.examSubmitted) && !isQuestionCorrect(q));
+      }
+      if (state.domainFilter === 'flagged') {
+        return QUESTIONS.filter(q => !!state.flagged[q.id]);
+      }
+      const d = Number(state.domainFilter);
+      return QUESTIONS.filter(q => q.domain === d);
+    }
+
+    function updateScoreHeader() {
+      let correct = 0;
+      let graded = 0;
+      QUESTIONS.forEach(q => {
+        if (state.checked[q.id] || state.examSubmitted) {
+          graded++;
+          if (isQuestionCorrect(q)) correct++;
+        }
+      });
+      document.getElementById('header-score').textContent = `${correct} / ${QUESTIONS.length}`;
+
+      // Summary panel bars
+      const bars = document.getElementById('domain-bars');
+      const labels = {
+        1: { name: 'S1: Setup & Billing (20%)', color: 'var(--chart-1)' },
+        2: { name: 'S2: Plan & Implement (30%)', color: 'var(--chart-2)' },
+        3: { name: 'S3: Operate & Monitor (30%)', color: 'var(--chart-3)' },
+        4: { name: 'S4: Access & Security (20%)', color: 'var(--chart-4)' }
+      };
+      bars.innerHTML = [1,2,3,4].map(d => {
+        const qs = QUESTIONS.filter(q => q.domain === d);
+        const c = qs.filter(q => (state.checked[q.id] || state.examSubmitted) && isQuestionCorrect(q)).length;
+        const pct = Math.round((c / qs.length) * 100);
+        return `
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between">
+              <span class="font-medium">${labels[d].name}</span>
+              <span class="font-mono tabular-nums">${c}/${qs.length} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--card)] overflow-hidden">
+              <div style="width:${pct}%; background:${labels[d].color}" class="h-full transition-all"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      const overallPct = Math.round((correct / QUESTIONS.length) * 100);
+      document.getElementById('overall-pct').textContent = `${overallPct}% (${correct}/${QUESTIONS.length})`;
+    }
+
+    function renderQuiz() {
+      updateScoreHeader();
+      const list = getFilteredQuestions();
+      const card = document.getElementById('quiz-card');
+      const navGrid = document.getElementById('q-nav-grid');
+
+      // Mode buttons UI
+      const isExam = state.quizMode === 'exam';
+      document.getElementById('mode-study').className = `text-xs px-2.5 py-1 rounded-lg border cursor-pointer font-medium ${!isExam ? 'tab-active' : 'tab-idle'}`;
+      document.getElementById('mode-exam').className = `text-xs px-2.5 py-1 rounded-lg border cursor-pointer font-medium ${isExam ? 'tab-active' : 'tab-idle'}`;
+      document.getElementById('exam-timer').classList.toggle('hidden', !isExam);
+      document.getElementById('q-submit-exam').classList.toggle('hidden', !isExam || state.examSubmitted);
+
+      if (list.length === 0) {
+        document.getElementById('q-stem').textContent = 'No questions in this filter yet! Answer some questions or flag tricky ones first.';
+        document.getElementById('q-options').innerHTML = '';
+        document.getElementById('q-explanation').classList.add('hidden');
+        document.getElementById('q-counter').textContent = '0 / 0';
+        navGrid.innerHTML = '';
+        return;
+      }
+
+      if (state.currentIdx >= list.length) state.currentIdx = 0;
+      if (state.currentIdx < 0) state.currentIdx = 0;
+      const q = list[state.currentIdx];
+      const selected = state.answers[q.id] || [];
+      const showResult = (!isExam && !!state.checked[q.id]) || (isExam && state.examSubmitted);
+
+      document.getElementById('q-counter').textContent = `Q ${state.currentIdx + 1} / ${list.length} (#${q.id})`;
+      const domainNames = { 1: 'S1: Setup & Billing', 2: 'S2: Plan & Implement', 3: 'S3: Operate & Monitor', 4: 'S4: Access & Security' };
+      document.getElementById('q-domain-badge').textContent = domainNames[q.domain];
+      document.getElementById('q-multi-badge').classList.toggle('hidden', !q.multi);
+
+      const flagBtn = document.getElementById('q-flag-btn');
+      const isFlagged = !!state.flagged[q.id];
+      flagBtn.textContent = isFlagged ? '⚑ Flagged' : '⚐ Flag for Review';
+      flagBtn.className = `text-xs px-2.5 py-1 rounded-lg border cursor-pointer ${isFlagged ? 'soft-warning font-medium' : 'tab-idle'}`;
+
+      document.getElementById('q-stem').textContent = q.stem;
+
+      const optWrap = document.getElementById('q-options');
+      optWrap.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      q.options.forEach((optText, i) => {
+        const isSel = selected.includes(i);
+        const isCorrectOpt = q.answer.includes(i);
+        let cls = 'option-card w-full text-left p-3 rounded-lg flex items-start gap-2.5 text-xs sm:text-sm cursor-pointer';
+        if (showResult) {
+          if (isCorrectOpt) cls += ' option-correct';
+          else if (isSel && !isCorrectOpt) cls += ' option-wrong';
+        } else if (isSel) {
+          cls += ' option-selected';
+        }
+        const btn = document.createElement('button');
+        btn.className = cls;
+        btn.disabled = showResult;
+        btn.innerHTML = `
+          <span class="font-mono font-semibold text-xs px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] shrink-0 mt-0.5">${letters[i]}</span>
+          <span class="flex-1 text-[var(--foreground)]">${optText}</span>
+          ${showResult && isCorrectOpt ? '<span class="text-xs font-semibold text-[var(--success)] shrink-0">✓ Correct</span>' : ''}
+          ${showResult && isSel && !isCorrectOpt ? '<span class="text-xs font-semibold text-[var(--error)] shrink-0">✗ Your pick</span>' : ''}
+        `;
+        btn.addEventListener('click', () => {
+          if (showResult) return;
+          if (q.multi) {
+            const cur = new Set(state.answers[q.id] || []);
+            if (cur.has(i)) cur.delete(i);
+            else if (cur.size < q.answer.length) cur.add(i);
+            else {
+              // replace oldest if already at max
+              const arr = Array.from(cur);
+              arr.shift();
+              arr.push(i);
+              state.answers[q.id] = arr;
+              saveState();
+              renderQuiz();
+              return;
+            }
+            state.answers[q.id] = Array.from(cur);
+          } else {
+            state.answers[q.id] = [i];
+          }
+          saveState();
+          renderQuiz();
+        });
+        optWrap.appendChild(btn);
+      });
+
+      // Check Answer button visibility
+      const checkBtn = document.getElementById('q-check');
+      checkBtn.classList.toggle('hidden', isExam || showResult);
+      const readyToCheck = selected.length === q.answer.length;
+      checkBtn.disabled = !readyToCheck;
+      checkBtn.style.opacity = readyToCheck ? '1' : '0.5';
+      checkBtn.textContent = q.multi && !readyToCheck ? `Select ${q.answer.length} Options` : 'Check Answer';
+
+      // Explanation box
+      const expBox = document.getElementById('q-explanation');
+      if (showResult) {
+        const right = isQuestionCorrect(q);
+        expBox.className = `p-3.5 rounded-lg border space-y-1.5 text-xs ${right ? 'soft-success' : 'soft-error'}`;
+        expBox.innerHTML = `
+          <div class="font-semibold">${right ? '✓ Correct!' : '✗ Not quite — review why:'}</div>
+          <p class="text-[var(--foreground)] leading-relaxed">${q.explain}</p>
+        `;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Navigator buttons
+      navGrid.innerHTML = '';
+      list.forEach((item, idx) => {
+        const b = document.createElement('button');
+        const graded = (!isExam && !!state.checked[item.id]) || (isExam && state.examSubmitted);
+        const answered = (state.answers[item.id] || []).length > 0;
+        let cls = 'w-8 h-8 rounded-lg text-xs font-mono border cursor-pointer flex items-center justify-center relative ';
+        if (idx === state.currentIdx) {
+          cls += 'border-[var(--primary)] ring-2 ring-[var(--primary)] font-bold ';
+        }
+        if (graded) {
+          cls += isQuestionCorrect(item) ? 'soft-success' : 'soft-error';
+        } else if (answered) {
+          cls += 'soft-primary';
+        } else {
+          cls += 'bg-[var(--content)] border-[var(--border)] text-[var(--muted-foreground)]';
+        }
+        b.className = cls;
+        b.innerHTML = `${item.id}${state.flagged[item.id] ? '<span class="absolute -top-1 -right-1 text-[var(--warning)]">•</span>' : ''}`;
+        b.addEventListener('click', () => {
+          state.currentIdx = idx;
+          renderQuiz();
+        });
+        navGrid.appendChild(b);
+      });
+    }
+
+    // Quiz event listeners
+    document.getElementById('q-check').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const q = list[state.currentIdx];
+      if (!(state.answers[q.id] || []).length) return;
+      state.checked[q.id] = true;
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById('q-prev').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx - 1 + list.length) % list.length;
+      renderQuiz();
+    });
+
+    document.getElementById('q-next').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      state.currentIdx = (state.currentIdx + 1) % list.length;
+      renderQuiz();
+    });
+
+    document.getElementById('q-flag-btn').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const q = list[state.currentIdx];
+      state.flagged[q.id] = !state.flagged[q.id];
+      saveState();
+      renderQuiz();
+    });
+
+    document.querySelectorAll('.domain-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.domain-filter').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('tab-idle');
+        });
+        btn.classList.remove('tab-idle');
+        btn.classList.add('tab-active');
+        state.domainFilter = btn.dataset.domain;
+        state.currentIdx = 0;
+        renderQuiz();
+      });
+    });
+
+    function startExamTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (state.quizMode !== 'exam' || state.examSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        state.examSecondsLeft = Math.max(0, state.examSecondsLeft - 1);
+        const m = String(Math.floor(state.examSecondsLeft / 60)).padStart(2, '0');
+        const s = String(state.examSecondsLeft % 60).padStart(2, '0');
+        document.getElementById('exam-timer').textContent = `${m}:${s}`;
+        if (state.examSecondsLeft === 0) {
+          state.examSubmitted = true;
+          saveState();
+          document.getElementById('quiz-summary-panel').classList.remove('hidden');
+          renderQuiz();
+        }
+      }, 1000);
+    }
+
+    document.getElementById('mode-study').addEventListener('click', () => {
+      state.quizMode = 'study';
+      clearInterval(timerInterval);
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById('mode-exam').addEventListener('click', () => {
+      state.quizMode = 'exam';
+      if (!state.examSubmitted) {
+        state.examSecondsLeft = 45 * 60;
+        document.getElementById('exam-timer').textContent = '45:00';
+        startExamTimer();
+      }
+      saveState();
+      renderQuiz();
+    });
+
+    document.getElementById('q-submit-exam').addEventListener('click', () => {
+      state.examSubmitted = true;
+      clearInterval(timerInterval);
+      saveState();
+      document.getElementById('quiz-summary-panel').classList.remove('hidden');
+      renderQuiz();
+    });
+
+    document.getElementById('btn-show-summary').addEventListener('click', () => {
+      document.getElementById('quiz-summary-panel').classList.toggle('hidden');
+      updateScoreHeader();
+    });
+
+    document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+      state.answers = {};
+      state.checked = {};
+      state.flagged = {};
+      state.examSubmitted = false;
+      state.examSecondsLeft = 45 * 60;
+      state.currentIdx = 0;
+      clearInterval(timerInterval);
+      if (state.quizMode === 'exam') startExamTimer();
+      saveState();
+      renderQuiz();
+    });
+
+    // ==================== THEME TOGGLE ====================
+    function syncThemeBtn() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-toggle').textContent = isDark ? '☀ Light' : '☾ Dark';
+    }
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('gcp_ace_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      syncThemeBtn();
+    });
+    syncThemeBtn();
+
+    // ==================== INIT ====================
+    renderSprint();
+    renderModules();
+    renderMatrix('all');
+    renderCLI();
+    updateScoreHeader();
+  </script>
+</body>
+</html>
